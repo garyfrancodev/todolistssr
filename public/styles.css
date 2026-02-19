@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, #1f2937 0%, #0b1220 45%, #05070c 100%);
+  color: #e5e7eb;
+}
+.container { max-width: 760px; margin: 48px auto; padding: 0 16px; }
+.header h1 { margin: 0; font-size: 34px; letter-spacing: -0.5px; }
+.header p { margin: 8px 0 0; color: #a7b0bf; }
+
+.card {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.add { display: flex; gap: 10px; }
+.add input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.25);
+  color: #e5e7eb;
+  outline: none;
+}
+.add input:focus { border-color: rgba(99,102,241,0.7); }
+.add button {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(99,102,241,0.9);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add button:hover { filter: brightness(1.05); }
+
+.filters {
+  margin: 14px 0 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filters a {
+  text-decoration: none;
+  color: #c7d2fe;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.20);
+}
+.filters a.active {
+  background: rgba(99,102,241,0.25);
+  border-color: rgba(99,102,241,0.55);
+}
+
+.list { list-style: none; padding: 0; margin: 0; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.item:hover { border-color: rgba(255,255,255,0.10); background: rgba(0,0,0,0.18); }
+.item.done .text { text-decoration: line-through; opacity: 0.7; }
+
+.inline { margin: 0; }
+.check, .delete {
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  font-size: 18px;
+}
+.delete:hover { transform: scale(1.08); color: red; }
+
+.text { flex: 1; }
+
+.empty { padding: 18px 10px; color: #a7b0bf; }
+.footer { margin-top: 14px; color: #9aa3b2; }
+

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1"/>
+    <title>Todo List SSR</title>
+    <link rel="stylesheet"
+          href="/styles.css"/>
+</head>
+<body>
+<main class="container">
+    <header class="header">
+        <h1>Todo List (SSR)</h1>
+        <p>Renderizado del lado del servidor con Express + EJS</p>
+    </header>
+
+    <section class="card">
+        <form class="add"
+              action="/todos"
+              method="POST">
+            <input name="text"
+                   type="text"
+                   placeholder="Escribe una tarea..."
+                   autocomplete="off"/>
+            <button type="submit">Agregar</button>
+        </form>
+
+        <nav class="filters">
+            <a class="<%= filter === 'all' ? 'active' : '' %>"
+               href="/?filter=all">Todas</a>
+            <a class="<%= filter === 'active' ? 'active' : '' %>"
+               href="/?filter=active">Pendientes</a>
+            <a class="<%= filter === 'done' ? 'active' : '' %>"
+               href="/?filter=done">Hechas</a>
+        </nav>
+
+        <ul class="list">
+            <% if (todos.length === 0) { %>
+                <li class="empty">No hay tareas aquí</li>
+            <% } %>
+
+            <% todos.forEach(todo => { %>
+                <li class="item <%= todo.done ? 'done' : '' %>">
+                    <form class="inline"
+                          action="/todos/<%= todo.id %>/toggle"
+                          method="POST">
+                        <input type="checkbox"
+                               name="done"
+                               class="check"
+                               aria-label="Marcar / desmarcar"
+                                <%= todo.done ? "checked" : "" %>
+                               onchange="this.form.submit()"
+                        />
+                    </form>
+
+                    <span class="text"><%= todo.text %></span>
+
+                    <form class="inline"
+                          action="/todos/<%= todo.id %>/delete"
+                          method="POST">
+                        <button class="delete"
+                                title="Eliminar"
+                                aria-label="delete">Delete
+                        </button>
+                    </form>
+                </li>
+            <% }) %>
+        </ul>
+    </section>
+
+    <footer class="footer">
+        <small>Tip: prueba los filtros arriba.</small>
+    </footer>
+</main>
+</body>
+</html>
+
